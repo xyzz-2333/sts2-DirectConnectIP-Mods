@@ -14,6 +14,11 @@ namespace DirectConnectIP.Network
     {
         private readonly ulong _netId = netId ?? ModEntry.Config.LocalPlayerId;
 
+        public PlatformType Platform => PlatformType.None;
+
+        // An IP endpoint does not identify the host's player ID before the ENet handshake.
+        public ulong? GetHostId() => null;
+
         public async Task<NetErrorInfo?> Connect(
             INetClientGameService gameService,
             CancellationToken cancelToken = default)
@@ -24,7 +29,16 @@ namespace DirectConnectIP.Network
 
             var client = new DirectClient(concreteGameService);
             concreteGameService.Initialize(client, PlatformType.None);
-            return await client.ConnectToHost(_netId, ip, port, cancelToken);
+            var error = await client.ConnectToHost(_netId, ip, port, cancelToken);
+            cancelToken.ThrowIfCancellationRequested();
+            if (error.HasValue)
+            {
+                // Preserve the transport failure through JoinFlow's exception path.
+                throw new ClientConnectionFailedException(
+                    $"Direct connection to {ip}:{port} failed: {error.Value.GetErrorString()}",
+                    error.Value);
+            }
+            return null;
         }
 
         public override string ToString()

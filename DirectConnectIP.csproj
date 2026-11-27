@@ -4,6 +4,7 @@
         <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
         <EnableDynamicLoading>true</EnableDynamicLoading>
         <NuGetAudit>false</NuGetAudit>
+        <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(MSBuildProjectDirectory)/lib</GameManagedDir>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -23,17 +24,17 @@
 
     <ItemGroup>
         <Reference Include="sts2">
-            <HintPath>lib\sts2.dll</HintPath>
+            <HintPath>$(GameManagedDir)/sts2.dll</HintPath>
             <Private>False</Private>
         </Reference>
 
         <Reference Include="0Harmony">
-            <HintPath>lib\0Harmony.dll</HintPath>
+            <HintPath>$(GameManagedDir)/0Harmony.dll</HintPath>
             <Private>False</Private>
         </Reference>
 
         <Reference Include="Steamworks.NET">
-            <HintPath>lib\Steamworks.NET.dll</HintPath>
+            <HintPath>$(GameManagedDir)/Steamworks.NET.dll</HintPath>
             <Private>False</Private>
         </Reference>
     </ItemGroup>

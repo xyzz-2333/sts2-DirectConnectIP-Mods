@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -12,6 +12,8 @@ using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Messages.Lobby;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
+using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
 using MegaCrit.Sts2.Core.Nodes.Screens.CustomRun;
 using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
@@ -24,8 +26,8 @@ public static class ConnectionService
 {
     public static async Task ConnectAsync(IClientConnectionInitializer initializer)
     {
-        var netClientGameService = new NetClientGameService();
-        var joinFlow = new JoinFlow(netClientGameService, null);
+        var netClientGameService = new NetClientGameService(PeerVersionInfo.LocalDefault());
+        var joinFlow = new JoinFlow(netClientGameService, initializer);
             
         try
         {
@@ -35,7 +37,7 @@ public static class ConnectionService
             JoinResult joinResult;
             await using (token.Register(() => joinFlow.CancelToken.Cancel()))
             {
-                joinResult = await joinFlow.Begin(initializer, tree);
+                joinResult = await joinFlow.Begin(tree);
             }
             var mainMenu = NGame.Instance!.MainMenu;
                 
@@ -133,6 +135,11 @@ public static class ConnectionService
 
     private static void PushNewRunLobbyScreen(GameMode mode, ClientLobbyJoinResponseMessage response, INetGameService netService)
     {
+        if (response.isCustom)
+        {
+            UiStackHelper.PushScreen<NCustomRunScreen>(s => s.InitializeMultiplayerAsClient(netService, response));
+            return;
+        }
         switch (mode)
         {
             case GameMode.Standard:
@@ -141,8 +148,11 @@ public static class ConnectionService
             case GameMode.Daily:
                 UiStackHelper.PushScreen<NDailyRunScreen>(s => s.InitializeMultiplayerAsClient(netService, response));
                 break;
-            case GameMode.Custom:
-                UiStackHelper.PushScreen<NCustomRunScreen>(s => s.InitializeMultiplayerAsClient(netService, response));
+            case GameMode.Blitz:
+                UiStackHelper.PushScreen<NBlitzScreen>(s => s.InitializeMultiplayerAsClient(netService, response));
+                break;
+            case GameMode.Dread:
+                UiStackHelper.PushScreen<NDreadScreen>(s => s.InitializeMultiplayerAsClient(netService, response));
                 break;
             case GameMode.None:
                 HandleError(NetError.InternalError, netService, "GameMode 为 None，无法初始化大厅界面。");
@@ -154,16 +164,20 @@ public static class ConnectionService
 
     private static void PushLoadedLobbyScreen(GameMode mode, ClientLoadJoinResponseMessage response, INetGameService netService)
     {
+        if (mode != GameMode.Daily && response.serializableRun.IsCustomGame)
+        {
+            UiStackHelper.PushScreen<NCustomRunLoadScreen>(s => s.InitializeAsClient(netService, response));
+            return;
+        }
         switch (mode)
         {
             case GameMode.Standard:
+            case GameMode.Blitz:
+            case GameMode.Dread:
                 UiStackHelper.PushScreen<NMultiplayerLoadGameScreen>(s => s.InitializeAsClient(netService, response));
                 break;
             case GameMode.Daily:
                 UiStackHelper.PushScreen<NDailyRunLoadScreen>(s => s.InitializeAsClient(netService, response));
-                break;
-            case GameMode.Custom:
-                UiStackHelper.PushScreen<NCustomRunLoadScreen>(s => s.InitializeAsClient(netService, response));
                 break;
             case GameMode.None:
                 HandleError(NetError.InternalError, netService, "GameMode 为 None，无法初始化读档大厅界面。");
@@ -194,7 +208,7 @@ public static class ConnectionService
             var loadMessage = new ClientLoadJoinResponseMessage
             {
                 serializableRun = run,
-                playersAlreadyConnected = run.Players.Select(p => p.NetId).ToList()
+                playersAlreadyConnected = run.Players.Select(p => new LoadRunLobbyPlayer { id = p.NetId }).ToList()
             };
             var lobby = new LoadRunLobby(netService, new RejoinLoadRunLobbyListener(), loadMessage);
             var runState = RunState.FromSerializable(run);
@@ -227,7 +241,7 @@ public static class ConnectionService
 
     private sealed class RejoinLoadRunLobbyListener : ILoadRunLobbyListener
     {
-        public void PlayerConnected(ulong playerId) { }
+        public void PlayerConnected(LoadRunLobbyPlayer player) { }
         public void RemotePlayerDisconnected(ulong playerId) { }
         public Task<bool> ShouldAllowRunToBegin() => Task.FromResult(true);
         public void BeginRun() { }

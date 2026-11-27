@@ -3,7 +3,6 @@ using System;
 using DirectConnectIP.Helpers;
 using DirectConnectIP.Localization;
 using Godot;
-using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 
 namespace DirectConnectIP.Screens;
 
@@ -27,36 +26,35 @@ public partial class HostModeSelectScreen(Action onModeSelectedAndContinue) : Di
         Vbox.AddChild(btnContainer);
 
         var steamPlatform = ModEntry.Config.IsSteamAvailable;
-        var steamBtn = ModUiHelper.CreateModeToggleButton(
-            "BtnSteam",
+        var steamBtn = CreateButton(
             steamPlatform ? LocTexts.BtnSteam : $"{LocTexts.BtnSteam} (N/A)", 
-            new Color(0.2f, 0.4f, 0.7f), 
-            _ =>
-            {
-                if (!steamPlatform) return;
-                HostModeSettings.CurrentMode = HostMode.Steam; 
-                onModeSelectedAndContinue.Invoke();
-                Callable.From(CloseScreen).CallDeferred();
-            }
-        );
+            new Color(0.2f, 0.4f, 0.7f), new Vector2(300, 60));
+        steamBtn.Name = "BtnSteam";
+        steamBtn.Pressed += () =>
+        {
+            if (!steamPlatform) return;
+            HostModeSettings.CurrentMode = HostMode.Steam;
+            onModeSelectedAndContinue.Invoke();
+            Callable.From(CloseScreen).CallDeferred();
+        };
 
         if (!steamPlatform) 
         {
-            Callable.From(steamBtn.Disable).CallDeferred();
+            steamBtn.Disabled = true;
             steamBtn.TooltipText = LocTexts.ErrSteam; 
         }
-        ApplySafeSizeFlags(steamBtn);
+        steamBtn.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
 
-        var enetBtn = ModUiHelper.CreateModeToggleButton(
-            "BtnENet", LocTexts.BtnEnet, 
-            new Color(0.0f, 0.65f, 0.85f), 
-            _ => {
-                HostModeSettings.CurrentMode = HostMode.ENet; 
-                onModeSelectedAndContinue.Invoke(); 
-                Callable.From(CloseScreen).CallDeferred();
-            }
-        );
-        ApplySafeSizeFlags(enetBtn);
+        var enetBtn = CreateButton(LocTexts.BtnEnet,
+            new Color(0.0f, 0.65f, 0.85f), new Vector2(300, 60));
+        enetBtn.Name = "BtnENet";
+        enetBtn.Pressed += () =>
+        {
+            HostModeSettings.CurrentMode = HostMode.ENet;
+            onModeSelectedAndContinue.Invoke();
+            Callable.From(CloseScreen).CallDeferred();
+        };
+        enetBtn.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
 
         btnContainer.AddChild(steamBtn);
         btnContainer.AddChild(enetBtn);
@@ -71,12 +69,5 @@ public partial class HostModeSelectScreen(Action onModeSelectedAndContinue) : Di
         _cancelBtn.SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter;
         _cancelBtn.Pressed += CloseScreen;
         Vbox.AddChild(_cancelBtn);
-    }
-    
-    private static void ApplySafeSizeFlags(NSubmenuButton btn)
-    {
-        btn.SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter;
-        btn.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
-        btn.CustomMinimumSize = new Vector2(300, 60); 
     }
 }

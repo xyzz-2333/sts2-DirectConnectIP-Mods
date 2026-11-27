@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using DirectConnectIP.Network.Packets;
 using MegaCrit.Sts2.Core.Logging;
@@ -54,6 +54,7 @@ public static class ModPacketRouter
                 ModPacketType.SyncFullList => new SyncFullListPacket(),
                 ModPacketType.SyncSingle => new SyncSinglePacket(),
                 ModPacketType.SyncRemove => new SyncRemovePacket(),
+                ModPacketType.QuickSlSignal => new QuickSlSignalPacket(),
                 _ => null
             };
 

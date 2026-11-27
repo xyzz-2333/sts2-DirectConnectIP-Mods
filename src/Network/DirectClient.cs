@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -29,6 +29,7 @@ namespace DirectConnectIP.Network
         public async Task<NetErrorInfo?> ConnectToHost(ulong myNetId, string ip, ushort port, CancellationToken cancelToken = default)
         {
             _netId = myNetId;
+            QuickSl.QuickSlCore.RecordDirectEndpoint(ip, port);
             _connection = new ENetConnection();
             _connection.CreateHost(
                 EnetTransportSettings.ClientHostMaxPeers,
@@ -59,7 +60,7 @@ namespace DirectConnectIP.Network
                 catch (OperationCanceledException)
                 {
                     DisconnectFromHost(NetError.CancelledJoin);
-                    return null;
+                    throw;
                 }
 
                 timeout += EnetTransportSettings.PollIntervalMs;
@@ -115,7 +116,7 @@ namespace DirectConnectIP.Network
                 catch (OperationCanceledException)
                 {
                     DisconnectFromHost(NetError.CancelledJoin);
-                    return (null, null);
+                    throw;
                 }
 
                 if (_connection == null) return (null, new NetErrorInfo(NetError.UnknownNetworkError, false));
@@ -278,6 +279,10 @@ namespace DirectConnectIP.Network
 
                 case SyncRemovePacket remove:
                     PlayerNameRegistry.RemoteNames.Remove(remove.PlayerId);
+                    break;
+
+                case QuickSlSignalPacket quickSlSignal:
+                    QuickSl.QuickSlCore.OnQuickSlSignal(quickSlSignal.Signal);
                     break;
             }
         }

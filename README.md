@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
 # Slay the Spire 2 DirectConnectIP
 
 [**中文**](README_CN.md) | [**Changelog**](Changelog.md)
 
-![Version](https://img.shields.io/badge/Version-1.3.3-blue.svg)
+![Version](https://img.shields.io/badge/Version-2.113.1-blue.svg)
 ![Game](https://img.shields.io/badge/Slay_The_Spire_2-Mod-red.svg)
 ![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)
@@ -12,6 +12,8 @@
 *A direct IP multiplayer mod for Slay the Spire 2. Say goodbye to complex platform network issues and connect directly with your friends via IP address to climb the Spire together!*
 
 </div>
+
+This maintained fork retains Tasty_Steak’s attribution and license. See [Changelog](Changelog.md) for the local repair history and subsequent updates. Quick restart is always enabled; the pause menu actions are available in single-player and to multiplayer hosts, with automatic client reconnection on Steam and direct IP sessions.
 
 ---
 

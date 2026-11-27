@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization;
 
 namespace DirectConnectIP.Localization;
 
@@ -55,4 +55,10 @@ public static class LocTexts
     
     public static string ErrIdCollisionTitle => GetLocText("MOD_DC_ERR_ID_COLLISION_TITLE");
     public static string ErrIdCollisionDesc => GetLocText("MOD_DC_ERR_ID_COLLISION_DESC");
+
+    public static string QuickSlBtnRestart => GetLocText("MOD_DC_QUICKSL_BTN_RESTART");
+    public static string QuickSlBtnAbandon => GetLocText("MOD_DC_QUICKSL_BTN_ABANDON");
+    public static string QuickSlConfirmTitle => GetLocText("MOD_DC_QUICKSL_CONFIRM_TITLE");
+    public static string QuickSlConfirmText => GetLocText("MOD_DC_QUICKSL_CONFIRM_TEXT");
+    public static string BtnConfirm => GetLocText("MOD_DC_BTN_CONFIRM");
 }

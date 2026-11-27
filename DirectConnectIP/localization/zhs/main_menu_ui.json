@@ -1,7 +1,6 @@
 {
   "MOD_DC_BTN_JOIN.title": "加入服务器",
   "MOD_DC_BTN_JOIN.description": "通过输入 IP 地址连接到好友的自定义服务器。",
-
   "MOD_DC_TITLE_HOST_MODE": "- 请选择建房模式 -",
   "MOD_DC_TOOLTIP_FAQ": "查看常见问题",
   "MOD_DC_BTN_STEAM": "Steam 模式",
@@ -14,10 +13,8 @@
   "MOD_DC_LABEL_RECENT": "最近连接 (点击直接加入):",
   "MOD_DC_BTN_CONNECT": "连接",
   "MOD_DC_ERR_IP": "格式错误！请输入正确的 IP 或域名",
-  
   "MOD_DC_LOADING_CONNECTING": "正在连接至\n{0}",
   "MOD_DC_BTN_CANCEL_CONNECTION": "取消连接",
-
   "MOD_DC_PROFILE_TITLE": "模组设置",
   "MOD_DC_PROFILE_NAME_LABEL": "玩家名称:",
   "MOD_DC_PROFILE_ID_LABEL": "玩家 ID:",
@@ -29,7 +26,11 @@
   "MOD_DC_BTN_RETURN": "返回",
   "MOD_DC_ERR_EMPTY_NAME": "名称不能为空！",
   "MOD_DC_ERR_INVALID_ID": "无效 ID！",
-
   "MOD_DC_ERR_ID_COLLISION_TITLE": "连接失败",
-  "MOD_DC_ERR_ID_COLLISION_DESC": "你的玩家ID与房间内的玩家重复了！\n\n请去模组设置中，将你的玩家ID改为其它数字试试。"
+  "MOD_DC_ERR_ID_COLLISION_DESC": "你的玩家ID与房间内的玩家重复了！\n\n请去模组设置中，将你的玩家ID改为其它数字试试。",
+  "MOD_DC_QUICKSL_BTN_RESTART": "快速重开",
+  "MOD_DC_QUICKSL_BTN_ABANDON": "放弃并重开",
+  "MOD_DC_QUICKSL_CONFIRM_TITLE": "放弃并重开",
+  "MOD_DC_QUICKSL_CONFIRM_TEXT": "将放弃当前对局并重新开局，所有玩家会自动重连。确定继续吗？",
+  "MOD_DC_BTN_CONFIRM": "确定"
 }

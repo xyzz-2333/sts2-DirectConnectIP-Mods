@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using Godot;
 using DirectConnectIP.Localization;
 using DirectConnectIP.Helpers;
@@ -13,7 +13,7 @@ public partial class ProfileSettingsScreen : DirectUiScreen
     private CheckButton _androidCompatToggle = null!;
     private SfxButton _saveBtn = null!;
 
-    protected override Vector2 PanelSize => new(500, 620);
+    protected override Vector2 PanelSize => new(500, 600);
     protected override int VBoxSeparation => 16;
     protected override Control InitialFocusedControl => _nameInput;
     protected override bool ShouldInjectBackground => false;

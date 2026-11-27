@@ -1,3 +1,31 @@
+### v2.113.1 (2026-11-28)
+* 修复创建/读取多人房间时，建房方式弹窗的 Steam / IP 按钮绘制为巨型卡片、相互重叠并遮挡其他控件的问题。改用弹窗内的标准按钮，保留键鼠、手柄焦点与点击音效；Steam 不可用时直接禁用对应按钮。
+* 快速 SL 始终开启：移除模组设置中的开关及其配置读写，旧配置中的 `EnableQuickSl=false` 不再生效。单人及联机房主仍按对局状态显示“快速重开”和“放弃并重开”，联机客机自动响应房主的重开信号。
+* 同步此前本地 v2.111.0 / v2.111.1 / v2.113.0 的功能、兼容性修复和更新记录到本 fork，保留原作者署名。
+* 验证：Release 构建 0 警告/错误，44 个 Harmony 目标通过；中英文弹窗在 720p、1080p、1440p 下布局及导航检查通过。范围和限制见 [验证记录](docs/validation-2.113.1.md)。
+
+### v2.113.0 (local compatibility repair, 2026-11-14)
+* Target: Slay the Spire 2 v0.113.0, commit 16ac0fe3.
+* Implement the new connection initializer Platform/GetHostId members and NetHost.DisconnectClient signature.
+* Migrate JoinFlow construction/Begin calls; route custom lobbies through isCustom/IsCustomGame, and support Blitz/Dread screens.
+* Preserve custom mode when restarting, and use the authoritative custom flag when loading saves.
+* Migrate offline card selection to the per-player RunManager.CardSelectorStack.
+* Migrate submenu localization and the SubmenuPortrait icon node; synchronize DLL/JSON/PCK versions.
+* Verified: Release build (0 warnings/errors), 44 Harmony targets, native Godot initialization, loopback ENet handshake, reliable packets in both directions, kick and cancellation.
+* Full two-computer gameplay, running-run rejoin and offline takeover remain unverified.
+
+### v2.111.1 (local compatibility repair, 2026-11-02)
+* Based on Gaomengkai standalone v2.111.0 (v0.111 API migration).
+* Preserve transport errors via ClientConnectionFailedException (following upstream PR #12).
+* Propagate cancellation in both ENet connect and handshake waits instead of returning apparent success.
+* Local build and managed checks only; two-client gameplay remains unverified.
+
+### v2.111.0
+* 新增“快速重开”功能（移植自社区分支）：暂停菜单新增“快速重开”和“放弃并重开”按钮。房主点击后全员自动退出、自动重新建房/读档、客机自动重连并自动就绪；单人模式同样支持从存档点重开和放弃重开。Steam 房间通过表情信号同步，直连房间走模组数据包通道。此版本可在“模组设置”中开关（v2.113.1 起始终开启）。
+* Updated DirectConnectIP for Slay the Spire 2 v0.111.0, including the new `PeerVersionInfo` handshake on host/client services, the single-argument `JoinFlow`, and the lobby player model changes (`RunLobbyPlayer`/`LoadRunLobbyPlayer` replacing raw connected-ID sets).
+* Reconnected and rejoined player messages now carry full lobby player objects; offline takeover tracking reads the player ID from the new message shape.
+* Combat "ready to begin enemy turn" tracking moved from `CombatManager` to the per-turn `CombatTurnState`; offline takeover now reads the ready set from the live turn state.
+
 ### v1.3.3
 * Updated DirectConnectIP for Slay the Spire 2 v0.108, including the core direct-connect flow, the new `JoinFlow` and `IClientConnectionInitializer` APIs, run reconnection, and act transition vote changes.
 * Restored offline takeover support on v0.108. Offline players now follow route selections, fall back through chest/relic rewards, participate in act transitions, and continue to be handled by the built-in Waku AI during combat.

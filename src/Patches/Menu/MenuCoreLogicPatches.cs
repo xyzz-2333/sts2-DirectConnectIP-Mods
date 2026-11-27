@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Godot;
 using HarmonyLib;
@@ -6,6 +6,8 @@ using MegaCrit.Sts2.Core.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
+using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
 using MegaCrit.Sts2.Core.Nodes.Screens.CustomRun;
 using MegaCrit.Sts2.Core.Nodes.Screens.DailyRun;
 using MegaCrit.Sts2.Core.Platform.Steam;
@@ -19,24 +21,24 @@ namespace DirectConnectIP.Patches.Menu;
 [HarmonyPatch(typeof(NMultiplayerHostSubmenu), nameof(NMultiplayerHostSubmenu.StartHostAsync))]
 public static class NMultiplayerHostSubmenuPatch
 {
-    static bool Prefix(GameMode gameMode, Control loadingOverlay, NSubmenuStack stack, ref Task __result)
+    static bool Prefix(GameMode gameMode, bool isCustom, Control loadingOverlay, NSubmenuStack stack, ref Task __result)
     {
-        __result = RunCustomNewHostAsync(gameMode, loadingOverlay, stack);
+        __result = RunCustomNewHostAsync(gameMode, isCustom, loadingOverlay, stack);
         return false;
     }
 
-    private static async Task RunCustomNewHostAsync(GameMode gameMode, Control loadingOverlay, NSubmenuStack stack)
+    private static async Task RunCustomNewHostAsync(GameMode gameMode, bool isCustom, Control loadingOverlay, NSubmenuStack stack)
     {
         if (loadingOverlay != null) loadingOverlay.Visible = true;
         try
         {
-            var netService = new NetHostGameService();
+            var netService = new NetHostGameService(PeerVersionInfo.LocalDefault());
             var error = (HostModeSettings.CurrentMode == HostMode.Steam && SteamInitializer.Initialized)
                 ? await netService.StartSteamHost(4)
-                : ServerLauncher.StartDirectHost(netService, 33771);
+                : ServerLauncher.StartDirectHost(netService, ServerLauncher.DirectDefaultPort);
 
             if (!error.HasValue)
-                ServerLauncher.NavigateToHostScreen(gameMode, stack, netService);
+                ServerLauncher.NavigateToHostScreen(gameMode, stack, netService, isCustom);
             else
                 ServerLauncher.ShowError(error.Value);
         }
@@ -61,10 +63,10 @@ public static class LoadGameStartHostAsyncPatch
         if (overlay != null) overlay.Visible = true;
         try
         {
-            var netService = new NetHostGameService();
+            var netService = new NetHostGameService(PeerVersionInfo.LocalDefault());
             var error = HostModeSettings.CurrentMode == HostMode.Steam && SteamInitializer.Initialized
                 ? await netService.StartSteamHost(4)
-                : ServerLauncher.StartDirectHost(netService, 33771);
+                : ServerLauncher.StartDirectHost(netService, ServerLauncher.DirectDefaultPort);
 
             if (!error.HasValue && stack != null)
                 ServerLauncher.NavigateToLoadScreen(stack, netService, run);
@@ -77,6 +79,8 @@ public static class LoadGameStartHostAsyncPatch
 
 internal static class ServerLauncher
 {
+    public const ushort DirectDefaultPort = 33771;
+
     public static NetErrorInfo? StartDirectHost(NetHostGameService netService, ushort port)
     {
         var directHost = new DirectHost(netService);
@@ -88,9 +92,16 @@ internal static class ServerLauncher
         return null;
     }
 
-    public static void NavigateToHostScreen(GameMode mode, NSubmenuStack stack, NetHostGameService netService)
+    public static void NavigateToHostScreen(GameMode mode, NSubmenuStack stack, NetHostGameService netService, bool isCustom = false)
     {
         var max = HostModeSettings.MaxDirectPlayers;
+        if (isCustom)
+        {
+            var custom = stack.GetSubmenuType<NCustomRunScreen>();
+            custom.InitializeMultiplayerAsHost(netService, max);
+            stack.Push(custom);
+            return;
+        }
         switch (mode)
         {
             case GameMode.Standard:
@@ -103,27 +114,34 @@ internal static class ServerLauncher
                 ds.InitializeMultiplayerAsHost(netService);
                 stack.Push(ds);
                 break;
-            default:
-                var cus = stack.GetSubmenuType<NCustomRunScreen>();
-                cus.InitializeMultiplayerAsHost(netService, max);
-                stack.Push(cus);
+            case GameMode.Blitz:
+                var blitz = stack.GetSubmenuType<NBlitzScreen>();
+                blitz.InitializeMultiplayerAsHost(netService, max);
+                stack.Push(blitz);
                 break;
+            case GameMode.Dread:
+                var dread = stack.GetSubmenuType<NDreadScreen>();
+                dread.InitializeMultiplayerAsHost(netService, max);
+                stack.Push(dread);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(mode), mode, "未知的 GameMode。");
         }
     }
 
     public static void NavigateToLoadScreen(NSubmenuStack stack, NetHostGameService netService, SerializableRun run)
     {
-        if (run.Modifiers.Count > 0)
+        if (run.GameMode == GameMode.Daily)
         {
-            if (run.DailyTime.HasValue) {
-                var sub = stack.GetSubmenuType<NDailyRunLoadScreen>();
-                sub.InitializeAsHost(netService, run);
-                stack.Push(sub);
-            } else {
-                var sub = stack.GetSubmenuType<NCustomRunLoadScreen>();
-                sub.InitializeAsHost(netService, run);
-                stack.Push(sub);
-            }
+            var sub = stack.GetSubmenuType<NDailyRunLoadScreen>();
+            sub.InitializeAsHost(netService, run);
+            stack.Push(sub);
+        }
+        else if (run.IsCustomGame)
+        {
+            var sub = stack.GetSubmenuType<NCustomRunLoadScreen>();
+            sub.InitializeAsHost(netService, run);
+            stack.Push(sub);
         }
         else {
             var sub = stack.GetSubmenuType<NMultiplayerLoadGameScreen>();

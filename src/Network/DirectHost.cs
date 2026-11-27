@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -25,6 +25,8 @@ public class DirectHost(INetHostHandler handler) : NetHost(handler)
         
     private bool _isConnected;
     private ulong _hostNetId;
+
+    public static DirectHost? ActiveDirectHost { get; private set; }
 
     public override bool IsConnected => _isConnected;
     public override ulong NetId => _hostNetId;
@@ -58,6 +60,7 @@ public class DirectHost(INetHostHandler handler) : NetHost(handler)
             if (err == Error.Ok)
             {
                 _isConnected = true;
+                ActiveDirectHost = this;
                 OfflineTakeoverCore.IsDirectConnectActive = true;
                 _logger.Info($"DirectHost started on {bindAddress}:{port} with ID {hostNetId} (max peers: {maxClients})");
                 return null;
@@ -187,7 +190,7 @@ public class DirectHost(INetHostHandler handler) : NetHost(handler)
         conn.Value.Peer.Send(ModPacketRouter.Channel, enetPacket.AllBytes, ENetUtil.FlagsFromMode(NetTransferMode.Reliable));
     }
 
-    private void BroadcastModPacket(IModPacket packet, ulong? excludeId = null)
+    internal void BroadcastModPacket(IModPacket packet, ulong? excludeId = null)
     {
         var packetData = ModPacketRouter.Serialize(packet);
         var enetPacket = ENetPacket.FromAppMessage(packetData, packetData.Length);
@@ -301,7 +304,7 @@ public class DirectHost(INetHostHandler handler) : NetHost(handler)
         }
     }
 
-    public override void DisconnectClient(ulong peerId, NetError reason, bool now = false)
+    public override void DisconnectClient(ulong peerId, NetError reason, bool now = false, string? debugReason = null)
     {
         var conn = GetConnectionById(peerId);
         if (!conn.HasValue) return;
@@ -330,6 +333,7 @@ public class DirectHost(INetHostHandler handler) : NetHost(handler)
             _connection = null;
         }
         _isConnected = false;
+        if (ReferenceEquals(ActiveDirectHost, this)) ActiveDirectHost = null;
         OfflineTakeoverCore.IsDirectConnectActive = false;
         OfflineTakeoverCore.ClearPeerState();
         _handler.OnDisconnected(new NetErrorInfo(reason, true));

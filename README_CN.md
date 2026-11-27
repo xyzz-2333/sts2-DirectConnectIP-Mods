@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
 # 杀戮尖塔2 IP直连联机 (DirectConnectIP)
 
 [**English**](README.md) | [**更新日志**](Changelog.md)
 
-![Version](https://img.shields.io/badge/Version-1.3.3-blue.svg)
+![Version](https://img.shields.io/badge/Version-2.113.1-blue.svg)
 ![Game](https://img.shields.io/badge/Slay_The_Spire_2-Mod-red.svg)
 ![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)
@@ -14,6 +14,8 @@
 </div>
 
 ---
+
+本仓库为持续维护的 fork，保留原作者 Tasty_Steak 的署名与许可证。此前本地修复及后续更新见 [更新日志](Changelog.md)。
 
 本模组为《杀戮尖塔2》添加了底层的 IP 直连功能。无论你们是在同一个局域网下，还是使用内网穿透，都可以通过输入 IP 地址快速联机。
 
@@ -36,6 +38,7 @@
 *  **IP 直连支持：** 您可以直接通过 IPv4/IPv6 地址（及端口）建立点对点/客户端-服务端连接。
 *  **低延迟同步：** 专为网络环境不佳、常规匹配困难的玩家打造，提供更稳定的底层连接方式。
 *  **支持离线玩家托管：** 遭遇网络波动掉线也不必重开！系统可自动托管离线玩家，并在玩家重连时从房主权威状态恢复，降低旧状态导致的数据不同步风险。
+*  **快速重开（始终开启）：** 暂停菜单提供“快速重开”和“放弃并重开”。支持单人及多人房主操作，多人房间自动读档/建房、重连与就绪；支持 Steam 和 IP 直连。所有参与者需安装支持该功能的版本。
 *  **模组设置界面：** 可在游戏内配置玩家名称、玩家 ID、离线托管模式、兼容社区移动端移植版。
 *  **虚拟局域网友好：** 完美兼容各类内网穿透与虚拟局域网工具。
 

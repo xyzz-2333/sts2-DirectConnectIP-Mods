@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -28,6 +28,12 @@ namespace DirectConnectIP.Helpers
 
         public bool EnableOfflineTakeover { get; private set; }
         public bool EnableAndroidCompatFix { get; private set; }
+
+        public int QuickSlSignalDelayMs { get; private set; }
+        public int QuickSlRehostDelayMs { get; private set; }
+        public int QuickSlClientReconnectDelayMs { get; private set; }
+        public int QuickSlAutoReadyClientMs { get; private set; }
+        public int QuickSlAutoReadyHostMs { get; private set; }
 
         public ModConfigManager()
         {
@@ -66,6 +72,12 @@ namespace DirectConnectIP.Helpers
                 EnableOfflineTakeover = config.GetValue(SectionFeatures, "EnableOfflineTakeover", true).AsBool();
                 EnableAndroidCompatFix = config.GetValue(SectionFeatures, "EnableAndroidCompatFix", true).AsBool();
 
+                QuickSlSignalDelayMs = ClampDelay(config.GetValue(SectionFeatures, "QuickSlSignalDelayMs", 100).AsInt32());
+                QuickSlRehostDelayMs = ClampDelay(config.GetValue(SectionFeatures, "QuickSlRehostDelayMs", 100).AsInt32());
+                QuickSlClientReconnectDelayMs = ClampDelay(config.GetValue(SectionFeatures, "QuickSlClientReconnectDelayMs", 500).AsInt32());
+                QuickSlAutoReadyClientMs = ClampDelay(config.GetValue(SectionFeatures, "QuickSlAutoReadyClientMs", 100).AsInt32());
+                QuickSlAutoReadyHostMs = ClampDelay(config.GetValue(SectionFeatures, "QuickSlAutoReadyHostMs", 200).AsInt32());
+
                 RecentServers.Clear();
                 for (var i = 0; i < MaxHistoryCount; i++)
                 {
@@ -79,6 +91,11 @@ namespace DirectConnectIP.Helpers
                 LocalPlayerName = GetSafePlayerName();
                 EnableOfflineTakeover = true;
                 EnableAndroidCompatFix = true;
+                QuickSlSignalDelayMs = 100;
+                QuickSlRehostDelayMs = 100;
+                QuickSlClientReconnectDelayMs = 500;
+                QuickSlAutoReadyClientMs = 100;
+                QuickSlAutoReadyHostMs = 200;
                 SaveConfig();
             }
         }
@@ -92,6 +109,12 @@ namespace DirectConnectIP.Helpers
 
             config.SetValue(SectionFeatures, "EnableOfflineTakeover", EnableOfflineTakeover);
             config.SetValue(SectionFeatures, "EnableAndroidCompatFix", EnableAndroidCompatFix);
+
+            config.SetValue(SectionFeatures, "QuickSlSignalDelayMs", QuickSlSignalDelayMs);
+            config.SetValue(SectionFeatures, "QuickSlRehostDelayMs", QuickSlRehostDelayMs);
+            config.SetValue(SectionFeatures, "QuickSlClientReconnectDelayMs", QuickSlClientReconnectDelayMs);
+            config.SetValue(SectionFeatures, "QuickSlAutoReadyClientMs", QuickSlAutoReadyClientMs);
+            config.SetValue(SectionFeatures, "QuickSlAutoReadyHostMs", QuickSlAutoReadyHostMs);
 
             if (config.HasSection(SectionHistory)) config.EraseSection(SectionHistory);
             
@@ -137,6 +160,8 @@ namespace DirectConnectIP.Helpers
             }
             if (changed) SaveConfig();
         }
+
+        private static int ClampDelay(int delayMs) => Math.Max(0, delayMs);
 
         public void AddSuccessfulServer(string address)
         {

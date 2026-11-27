@@ -1,7 +1,6 @@
 {
   "MOD_DC_BTN_JOIN.title": "Join Server",
   "MOD_DC_BTN_JOIN.description": "Connect to a custom server via IP address.",
-
   "MOD_DC_TITLE_HOST_MODE": "- Select Hosting Mode -",
   "MOD_DC_TOOLTIP_FAQ": "View FAQ",
   "MOD_DC_BTN_STEAM": "Steam Mode",
@@ -14,10 +13,8 @@
   "MOD_DC_LABEL_RECENT": "Recent Connections (Click to join):",
   "MOD_DC_BTN_CONNECT": "Connect",
   "MOD_DC_ERR_IP": "Invalid format! Enter a valid IP or domain",
-
   "MOD_DC_LOADING_CONNECTING": "Connecting to\n{0}",
   "MOD_DC_BTN_CANCEL_CONNECTION": "Cancel Connection",
-
   "MOD_DC_PROFILE_TITLE": "Mod Settings",
   "MOD_DC_PROFILE_NAME_LABEL": "Player Name:",
   "MOD_DC_PROFILE_ID_LABEL": "Player ID:",
@@ -29,7 +26,11 @@
   "MOD_DC_BTN_RETURN": "Return",
   "MOD_DC_ERR_EMPTY_NAME": "Name cannot be empty!",
   "MOD_DC_ERR_INVALID_ID": "Invalid ID!",
-
   "MOD_DC_ERR_ID_COLLISION_TITLE": "Connection Failed",
-  "MOD_DC_ERR_ID_COLLISION_DESC": "Your Player ID is identical to someone in the room!\n\nPlease go to Mod Settings and change your Player ID to a different set of numbers before trying again."
+  "MOD_DC_ERR_ID_COLLISION_DESC": "Your Player ID is identical to someone in the room!\n\nPlease go to Mod Settings and change your Player ID to a different set of numbers before trying again.",
+  "MOD_DC_QUICKSL_BTN_RESTART": "Quick Restart",
+  "MOD_DC_QUICKSL_BTN_ABANDON": "Abandon & Restart",
+  "MOD_DC_QUICKSL_CONFIRM_TITLE": "Abandon & Restart",
+  "MOD_DC_QUICKSL_CONFIRM_TEXT": "This will abandon the current run and start a new one. All players will reconnect automatically. Continue?",
+  "MOD_DC_BTN_CONFIRM": "OK"
 }

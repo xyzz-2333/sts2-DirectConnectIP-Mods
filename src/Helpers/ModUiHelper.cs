@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
@@ -76,60 +76,13 @@ public static class ModUiHelper
             newBtn.Connect(NClickableControl.SignalName.Released, Callable.From(onClickAction));
         }
 
-        CustomizeAppearance(newBtn, bgColor, customIconFileName);
-        newBtn.Connect(Node.SignalName.Ready, Callable.From(() => newBtn.SetIconAndLocalization(locKeyPrefix)));
+        newBtn.Connect(Node.SignalName.Ready, Callable.From(() =>
+        {
+            newBtn.SetLocalization(locKeyPrefix);
+            CustomizeAppearance(newBtn, bgColor, customIconFileName);
+        }));
 
         return newBtn;
-    }
-
-    public static NSubmenuButton CreateModeToggleButton(
-        string newName, 
-        string newTitle, 
-        Color bgColor, 
-        Action<NButton> onClickAction) 
-    {
-        var newBtn = GetButtonScene().Instantiate<NSubmenuButton>();
-        newBtn.Name = newName;
-        
-        newBtn.CustomMinimumSize = new Vector2(330, 705);
-
-        if (onClickAction != null)
-        {
-            newBtn.Connect(NClickableControl.SignalName.Released, Callable.From(onClickAction));
-        }
-
-        HideNodeByName(newBtn, "Title");
-        HideNodeByName(newBtn, "Description");
-        HideNodeByName(newBtn, "Icon");
-
-        if (newBtn.FindChild("Lock", true, false) is TextureRect lockIcon)
-        {
-            lockIcon.Modulate = Colors.Transparent;
-        }
-
-        var customLabel = new Label 
-        { 
-            Text = newTitle,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        customLabel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        customLabel.AddThemeFontSizeOverride("font_size", 30);
-        customLabel.AddThemeColorOverride("font_shadow_color", new Color(0, 0, 0, 0.5f));
-        customLabel.AddThemeConstantOverride("shadow_offset_y", 2);
-        newBtn.AddChild(customLabel);
-
-        CustomizeAppearance(newBtn, bgColor, null);
-
-        return newBtn;
-    }
-
-    private static void HideNodeByName(Node parent, string nodeName)
-    {
-        if (parent.FindChild(nodeName, true, false) is Control controlNode)
-        {
-            controlNode.Visible = false;
-        }
     }
 
     private static void CustomizeAppearance(NSubmenuButton btn, Color bgColor, string customIconFileName)
@@ -140,7 +93,7 @@ public static class ModUiHelper
             bgPanel.SelfModulate = bgColor;
         }
 
-        if (btn.FindChild("Icon", true, false) is not TextureRect iconRect ||
+        if (btn.FindChild("SubmenuPortrait", true, false) is not TextureRect iconRect ||
             string.IsNullOrEmpty(customIconFileName)) return;
         
         var tex = GetOrLoadTexture(customIconFileName);

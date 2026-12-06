@@ -1,0 +1,9 @@
+Generation mode: built-in image_gen (not CLI)
+Purpose: Steam Workshop cover for DirectConnectIP
+Final export: ../template/image.png, 512x512 opaque PNG, under 1MB
+Export processing: resampled for upload dimensions; illustration and text unchanged.
+
+Use case: ads-marketing.
+Asset type: finished square Steam Workshop cover for the Slay the Spire 2 community mod DirectConnectIP, combining direct IP multiplayer connections and quick save/reload.
+Create one original, polished 1024x1024 square illustrated cover, fully opaque, designed to be legible at 200x200 thumbnail size. Strong simple composition with generous 7% edge margins. A dark midnight blue stone tower silhouette recedes behind three large stylized playing cards arranged in a fan. Between the cards a luminous cyan connection line links three small golden connection nodes. One bold warm gold circular rewind arrow wraps around the cards to suggest instant reconnection and restarting. Sophisticated fantasy roguelike card-game atmosphere, attractive bold graphic illustration with crisp silhouettes, mostly flat restrained colors, subtle hand-painted edge highlights, no fine noise or busy textures. Cyan and gold accents against deep ink blue, visually distinct from the game's official art.
+Typography: large, exceptionally clear and correctly spelled Chinese headline in the upper third exactly "IP 直连"; second prominent line exactly "快速 SL". At the bottom a smaller tidy label exactly "DirectConnectIP". Integrate the title beautifully, off-white lettering with simple gold accent. These are the only text strings. No version numbers, no fake UI, no watermarks, no Steam or official game logo, no "official", no default template artwork. Prioritize an elegant clean image, recognizable networking and restart symbols, and excellent readability over excessive detail. Limited palette and broad flat areas suitable for lossless PNG compression below 1MB.

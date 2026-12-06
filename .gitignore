@@ -27,3 +27,7 @@ out/
 # 系统级缓存
 .DS_Store
 Thumbs.db
+
+# Python packaging tool cache
+__pycache__/
+*.pyc

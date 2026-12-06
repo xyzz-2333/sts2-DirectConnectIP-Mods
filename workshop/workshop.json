@@ -1,0 +1,9 @@
+﻿{
+  "title": "IP直连&快速SL ConnectIP&FastSL",
+  "description": "[h1]IP直连&快速SL ConnectIP&FastSL 个人维护版[/h1]\n[*]支持单人快速SL；多人由房主发起，客机自动响应，支持 Steam 房间和 IP 直连房间。\n[*]提供玩家名称、玩家 ID、离线托管及移动端兼容设置。\n[/list]\n\n[h2]使用说明[/h2]\n订阅并启用后重启游戏。联机各方应安装相同版本；使用 IP 直连时，需要确保房主地址和端口可达。联机快速重开按钮由房主操作。请勿在游玩中途随意修改玩家 ID。\n\n[h2]维护与署名[/h2]\n本条目为 DirectConnectIP 的维护分支，原作者：Tasty_Steak；维护仓库：xyzz-2333/sts2-DirectConnectIP-Mods。保留原作者署名，遵循 CC BY-NC 4.0 许可证。\n源代码与完整更新记录：https://github.com/xyzz-2333/sts2-DirectConnectIP-Mods",
+  "visibility": "public",
+  "changeNote": "v2.113.1：修复建房方式弹窗按钮过大、重叠及遮挡；始终显示快速 SL按钮；移除了维护者认为的冗余内容",
+  "tags": [],
+  "dependencies": [],
+  "contentDescriptors": []
+}
